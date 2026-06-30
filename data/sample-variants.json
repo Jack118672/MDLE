@@ -1,0 +1,42 @@
+{
+  "project": "Personalized MLDE protein therapy example",
+  "description": "Example imported variant library for the MLDE Protein Therapy Optimizer.",
+  "variants": [
+    {
+      "name": "Patient-A-Ab-01",
+      "mutation": "S34Y + L88F + N142D",
+      "potency": 91,
+      "safety": 78,
+      "stability": 84,
+      "target": 94,
+      "manufacturing": 73
+    },
+    {
+      "name": "Patient-A-Ab-02",
+      "mutation": "G17A + Q61R + T205P",
+      "potency": 86,
+      "safety": 88,
+      "stability": 82,
+      "target": 89,
+      "manufacturing": 80
+    },
+    {
+      "name": "Patient-A-AAV-03",
+      "mutation": "AAV-VP3 K531E + N587S",
+      "potency": 78,
+      "safety": 83,
+      "stability": 86,
+      "target": 92,
+      "manufacturing": 76
+    },
+    {
+      "name": "Patient-A-Cas9-04",
+      "mutation": "Cas9 R691A + Q926R",
+      "potency": 84,
+      "safety": 74,
+      "stability": 77,
+      "target": 87,
+      "manufacturing": 69
+    }
+  ]
+}

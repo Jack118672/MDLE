@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MLDE Protein Therapy Optimizer</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <aside class="control-panel" aria-label="Therapy configuration">
+          <div class="brand-block">
+            <p class="eyebrow">Computational Biology Simulator</p>
+            <h1>MLDE Protein Therapy Optimizer</h1>
+            <p>
+              Test how machine learning-guided directed evolution can support
+              personalized medicine by ranking protein designs for a patient's
+              disease, mutation profile, and treatment constraints.
+            </p>
+          </div>
+
+          <form id="therapy-form" class="form-grid">
+            <label>
+              Disease area
+              <select id="disease">
+                <option value="cancer">Cancer immunotherapy</option>
+                <option value="autoimmune">Autoimmune disease</option>
+                <option value="enzyme">Inherited enzyme deficiency</option>
+                <option value="viral">Viral infection</option>
+              </select>
+            </label>
+
+            <label>
+              Starting protein
+              <select id="protein">
+                <option value="antibody">Therapeutic antibody</option>
+                <option value="enzyme">Replacement enzyme</option>
+                <option value="cytokine">Engineered cytokine</option>
+                <option value="binder">Target-binding protein</option>
+                <option value="aav">AAV gene-delivery capsid</option>
+                <option value="crispr">CRISPR-Cas editor</option>
+              </select>
+            </label>
+
+            <label>
+              Optimization priority
+              <select id="priority">
+                <option value="balanced">Balanced profile</option>
+                <option value="potency">Higher potency</option>
+                <option value="safety">Lower immune risk</option>
+                <option value="stability">Longer half-life</option>
+                <option value="manufacturing">Easier manufacturing</option>
+              </select>
+            </label>
+
+            <fieldset>
+              <legend>Patient context</legend>
+              <label class="check-row">
+                <input type="checkbox" id="hlaRisk" checked />
+                Elevated HLA immunogenicity risk
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="rapidClearance" />
+                Rapid protein clearance
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="mutationSpecific" checked />
+                Disease has target mutations
+              </label>
+            </fieldset>
+
+            <label>
+              Exploration depth
+              <input id="depth" type="range" min="1" max="5" value="3" />
+              <span id="depthLabel">3 rounds</span>
+            </label>
+
+            <button type="submit">Run MLDE Simulation</button>
+          </form>
+
+          <section class="data-panel" aria-label="Import custom data">
+            <div>
+              <p class="eyebrow">Your data</p>
+              <h2>Add your own variants</h2>
+              <p>
+                Import a JSON or CSV file with variant names, mutations, and
+                scores from your own MLDE experiment.
+              </p>
+            </div>
+            <label class="file-picker">
+              <input id="dataFile" type="file" accept=".json,.csv" />
+              Choose data file
+            </label>
+            <div class="link-row">
+              <a href="data/sample-variants.json" download>Sample JSON</a>
+              <a href="data/variant-template.csv" download>CSV template</a>
+            </div>
+            <p id="dataStatus" class="status-text">Using built-in simulated data.</p>
+          </section>
+        </aside>
+
+        <section class="results-panel" aria-live="polite">
+          <div class="score-strip">
+            <article>
+              <span>Efficiency</span>
+              <strong id="efficiencyScore">42%</strong>
+            </article>
+            <article>
+              <span>Precision</span>
+              <strong id="precisionScore">51%</strong>
+            </article>
+            <article>
+              <span>Adaptability</span>
+              <strong id="adaptabilityScore">48%</strong>
+            </article>
+          </div>
+
+          <div class="comparison-grid">
+            <section class="panel-section">
+              <div class="section-heading">
+                <p class="eyebrow">Before MLDE</p>
+                <h2>Baseline protein</h2>
+              </div>
+              <div class="protein-card baseline">
+                <div class="protein-visual" id="baselineVisual"></div>
+                <dl id="baselineMetrics"></dl>
+              </div>
+            </section>
+
+            <section class="panel-section">
+              <div class="section-heading">
+                <p class="eyebrow">After MLDE</p>
+                <h2>Optimized variant</h2>
+              </div>
+              <div class="protein-card optimized">
+                <div class="protein-visual" id="optimizedVisual"></div>
+                <dl id="optimizedMetrics"></dl>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel-section">
+            <div class="section-heading">
+              <p class="eyebrow">Candidate variants</p>
+              <h2 id="libraryTitle">Ranked MLDE library</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Variant</th>
+                    <th>Mutation set</th>
+                    <th>Potency</th>
+                    <th>Safety</th>
+                    <th>Stability</th>
+                    <th>Overall</th>
+                  </tr>
+                </thead>
+                <tbody id="variantRows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="insight-band">
+            <div>
+              <p class="eyebrow">Interpretation</p>
+              <h2 id="insightTitle">MLDE narrows the search space</h2>
+            </div>
+            <p id="insightText"></p>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-heading">
+              <p class="eyebrow">Research basis</p>
+              <h2>How the papers support personalized MLDE</h2>
+            </div>
+            <div class="evidence-grid">
+              <article>
+                <span>Antibody speed</span>
+                <h3>Hie et al. (2024)</h3>
+                <p>
+                  General protein language models helped choose antibody
+                  mutations worth testing, showing how AI can reduce trial and
+                  error when a patient needs a better-targeted binder.
+                </p>
+                <a href="https://www.nature.com/articles/s41587-023-01763-2" target="_blank" rel="noreferrer">
+                  Nature Biotechnology
+                </a>
+              </article>
+              <article>
+                <span>Therapy quality</span>
+                <h3>Makowski et al. (2022)</h3>
+                <p>
+                  Machine learning models balanced affinity and specificity,
+                  matching the personalized-medicine need to improve potency
+                  without creating harmful off-target binding.
+                </p>
+                <a href="https://www.nature.com/articles/s41467-022-31457-3" target="_blank" rel="noreferrer">
+                  Nature Communications
+                </a>
+              </article>
+              <article>
+                <span>Gene delivery</span>
+                <h3>Eid et al. (2024)</h3>
+                <p>
+                  Multi-trait AAV capsid engineering shows that MLDE can rank
+                  vectors for tissue targeting, manufacturability, and
+                  cross-species performance.
+                </p>
+                <a href="https://www.nature.com/articles/s41467-024-50555-y" target="_blank" rel="noreferrer">
+                  Nature Communications
+                </a>
+              </article>
+              <article>
+                <span>Resource limits</span>
+                <h3>Thean et al. (2022)</h3>
+                <p>
+                  ML-coupled combinatorial mutagenesis for Cas9 demonstrates
+                  how small measured libraries can guide discovery across a much
+                  larger mutation space.
+                </p>
+                <a href="https://www.nature.com/articles/s41467-022-29874-5" target="_blank" rel="noreferrer">
+                  Nature Communications
+                </a>
+              </article>
+            </div>
+          </section>
+
+          <section class="ethics-panel">
+            <div>
+              <p class="eyebrow">Personalized medicine lens</p>
+              <h2>Scientific promise and access challenge</h2>
+            </div>
+            <p>
+              MLDE could make patient-specific protein therapies faster by
+              prioritizing variants before expensive lab testing, more precise
+              by optimizing disease-relevant traits, and more adaptable by
+              re-ranking candidates when patient biology changes. The tradeoff
+              is equity: custom treatments can be costly, hard to manufacture
+              quickly, and unevenly available across hospitals and communities.
+            </p>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-heading">
+              <p class="eyebrow">Export</p>
+              <h2>Save this run</h2>
+            </div>
+            <div class="export-panel">
+              <p>
+                Download a JSON report of the current inputs, score summary, and
+                ranked variants for your project notes or GitHub repository.
+              </p>
+              <button id="exportReport" type="button">Download Report</button>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

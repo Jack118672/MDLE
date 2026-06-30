@@ -1,0 +1,17 @@
+{
+  "name": "mlde-protein-therapy-optimizer",
+  "version": "1.0.0",
+  "description": "A browser app for exploring MLDE and personalized protein therapy design.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check script.js"
+  },
+  "keywords": [
+    "mlde",
+    "protein-engineering",
+    "personalized-medicine",
+    "computational-biology"
+  ],
+  "license": "MIT"
+}
